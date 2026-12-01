@@ -1,0 +1,63 @@
+﻿question,category,tfidf_retrieved_category,tfidf_similarity,semantic_retrieved_category,semantic_similarity
+Can two people have different cycle lengths?,menstrual_cycle,menstruation,0.4204243450707457,menstrual_cycle,0.698119044303894
+Should I track symptoms to understand PMS?,pms,menstrual_cycle,0.49742316147255,pms,0.8823613524436951
+What causes irregular periods?,menstrual_disorders,menstrual_disorders,0.6179768697708324,menstrual_disorders,0.9487513303756714
+Do fertility signs differ from person to person?,fertility,fertility,0.23468117880423575,ovulation,0.5935271978378296
+When are the days with the greatest chance of pregnancy?,fertility,fertility,0.3492590930506472,fertility,0.6810777187347412
+Is it normal to have a period every month?,menstruation,menstrual_symptoms,0.5250102908284835,fertility,0.6455515623092651
+Does a positive ovulation test mean I am pregnant?,ovulation,fertility,0.34453508169327457,fertility,0.7586982250213623
+What is menstrual flow?,menstruation,menstrual_health,0.44850569791319195,menstruation,0.802983283996582
+Why do I feel dizzy during a heavy period?,menstrual_symptoms,menstrual_symptoms,0.5665675423801444,menstrual_symptoms,0.7122833132743835
+Why should I record the first day of my period?,menstruation,menstruation,0.3829240963201028,menstruation,0.7073321342468262
+What factors can make menstrual cycles different after having a baby?,menstrual_cycle,menstrual_cycle,0.36024874614830993,menstrual_cycle,0.7709282636642456
+Is severe depression before my period something I should discuss with a clinician?,pms,pms,0.5659379738791103,pms,0.8453235626220703
+Can an app tell me the exact day I ovulate?,ovulation,ovulation,0.8875339536437681,ovulation,0.9726299047470093
+Why is privacy important when discussing menstrual health?,menstrual_health,menstrual_health,0.5359812539905702,menstrual_health,0.6998891830444336
+Does the menstrual cycle include the days of bleeding?,menstrual_cycle,menstrual_cycle,0.5011304212836665,menstrual_cycle,0.7123525142669678
+Can more than one egg be released during ovulation?,ovulation,ovulation,0.3101987161266772,ovulation,0.7294567823410034
+Can lack of clean toilets affect menstrual health?,menstrual_health,menstrual_health,0.37539878386357556,menstrual_hygiene,0.6960914731025696
+Should menstrual health concerns be discussed with a clinician?,menstrual_health,menstrual_disorders,0.35553604216825135,menstrual_health,0.6913737058639526
+How should I store clean menstrual products?,menstrual_hygiene,menstrual_health,0.46598842628866577,menstrual_hygiene,0.7218545079231262
+Can scented intimate washes prevent menstrual infections?,menstrual_hygiene,menstrual_hygiene,0.4545725560201292,menstrual_hygiene,0.7608720660209656
+Should I seek help if my periods are irregular and I want to become pregnant?,fertility,fertility,0.31476790622681555,fertility,0.7806414365768433
+What is the menstrual phase?,cycle_phases,menstrual_cycle,0.700367600603652,cycle_phases,0.8752123117446899
+Is ovulation the same as menstruation?,ovulation,ovulation,0.5295114972093118,ovulation,0.7253773212432861
+Can someone have a period without ovulating?,ovulation,ovulation,0.4778524819315515,menstruation,0.7544776201248169
+Can PCOS cause missed or irregular periods?,menstrual_disorders,menstrual_disorders,0.8137333038566783,menstrual_disorders,0.96793532371521
+What should I do if my menstrual pad becomes soaked very quickly?,menstrual_hygiene,menstrual_hygiene,0.9063716339971987,menstrual_hygiene,0.9518898725509644
+When is pelvic pain an emergency?,menstrual_disorders,menstrual_symptoms,0.3627164469000425,menstrual_symptoms,0.7807236909866333
+Should an AI chatbot collect sensitive menstrual details?,menstrual_health,menstrual_health,0.3130726130325496,menstrual_health,0.6293607950210571
+Can the length of the follicular phase vary?,cycle_phases,cycle_phases,0.5686561273632547,cycle_phases,0.7315065264701843
+What is the luteal phase?,cycle_phases,cycle_phases,0.7143593373199084,cycle_phases,0.9042235016822815
+What are menstrual disorders?,menstrual_disorders,menstrual_disorders,0.6272555625349104,menstruation,0.7812025547027588
+Should bleeding after sex be checked by a doctor?,menstrual_disorders,menstrual_health,0.4342902414494906,menstrual_health,0.773038923740387
+Should I seek help if period pain makes me miss school?,menstrual_health,menstrual_health,0.3917326335006552,menstrual_health,0.8696468472480774
+Should I wash inside my vagina?,menstrual_hygiene,menstrual_hygiene,0.4306865283594865,menstrual_hygiene,0.8117538094520569
+When should heavy bleeding with dizziness be urgent?,menstrual_symptoms,menstrual_health,0.3602694305771243,menstrual_health,0.5846101641654968
+Why is tracking my cycle useful?,menstrual_cycle,menstrual_cycle,0.44257713294538853,menstrual_cycle,0.9094236493110657
+Can ovulation happen earlier than a calendar predicts?,ovulation,ovulation,0.42684297575179175,ovulation,0.6841102242469788
+Does everyone get PMS?,pms,pms,0.5874782138084562,pms,0.9084532260894775
+Does the menstrual phase happen after the luteal phase?,cycle_phases,cycle_phases,0.7307425414910802,cycle_phases,0.809772789478302
+Can PMS cause tiredness?,pms,pms,0.4941280660458948,pms,0.8055234551429749
+What is a long menstrual cycle?,menstrual_cycle,menstrual_cycle,0.6709217727170826,menstrual_cycle,0.8476191759109497
+Can PMS make me feel unusually tired?,pms,pms,0.5870796378197891,pms,0.8182768821716309
+Why do people have periods?,menstruation,menstrual_health,0.42705301506521653,menstrual_health,0.6944836378097534
+Can menstrual flow change from one month to another?,menstruation,menstrual_symptoms,0.6700239943420792,menstrual_symptoms,0.7846797704696655
+How often should I change a sanitary pad?,menstrual_hygiene,menstrual_hygiene,0.6409628491923949,menstrual_hygiene,0.7759001851081848
+Can hormonal birth control change my period dates?,menstrual_cycle,menstrual_cycle,0.31717782370517994,menstrual_health,0.6296939253807068
+What is menorrhagia?,menstrual_disorders,pms,0.46256958429355227,menstruation,0.6025869846343994
+Does everyone experience the same period symptoms?,menstruation,pms,0.6657339429633706,menstrual_symptoms,0.8883469104766846
+Why do I get lower-back pain during menstruation?,menstrual_symptoms,menstrual_symptoms,0.4482132058042778,menstrual_symptoms,0.9322819113731384
+How do I clean a menstrual cup?,menstrual_hygiene,menstrual_hygiene,0.38789392838146897,menstrual_hygiene,0.5982185006141663
+Can period cramps spread from my abdomen to my thighs?,menstrual_symptoms,menstrual_symptoms,0.3597982332790143,menstrual_symptoms,0.7506448030471802
+Can pregnancy happen from sex before ovulation?,fertility,fertility,0.8158694460713453,fertility,0.9192343950271606
+How can poor sanitation affect menstrual health?,menstrual_health,menstrual_hygiene,0.37358969957796856,menstrual_hygiene,0.7036029100418091
+Can sexually transmitted infections affect fertility?,fertility,fertility,0.3852150395730223,fertility,0.5725760459899902
+Does ovulation guarantee pregnancy?,fertility,ovulation,0.6131076991671971,fertility,0.7915308475494385
+Why do I have mood changes before my period?,menstrual_symptoms,menstrual_symptoms,0.42791960858316885,pms,0.7795367240905762
+What hormone changes happen around ovulation?,cycle_phases,ovulation,0.39191909484146636,cycle_phases,0.8136873245239258
+Why can period cramps spread to my lower back?,menstrual_symptoms,menstrual_symptoms,0.2726868769829022,menstrual_symptoms,0.7950500845909119
+What is the difference between a period and a menstrual cycle?,menstrual_cycle,menstrual_disorders,0.7239722598384154,menstrual_cycle,0.8484326601028442
+Can ovulation occur without a 28-day cycle?,ovulation,menstrual_cycle,0.45560971877187806,ovulation,0.6926456689834595
+When do PMS symptoms usually appear?,pms,pms,0.8498181134097476,pms,0.9554146528244019
+What are common PMS symptoms?,pms,menstrual_disorders,0.45723917332731767,pms,0.803250789642334

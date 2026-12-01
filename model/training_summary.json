@@ -1,0 +1,17 @@
+{
+    "dataset_rows": 407,
+    "training_samples": 284,
+    "validation_samples": 61,
+    "testing_samples": 62,
+    "number_of_categories": 10,
+    "neural_network_test_loss": 0.9157968163490295,
+    "neural_network_test_accuracy": 0.6774193644523621,
+    "tfidf_category_accuracy": 0.6612903225806451,
+    "tfidf_average_similarity": 0.5037358261827424,
+    "tfidf_category_mismatches": 21,
+    "semantic_category_accuracy": 0.7419354838709677,
+    "semantic_average_similarity": 0.7752909025838298,
+    "semantic_category_mismatches": 16,
+    "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "note": "Retrieval category accuracy is a proxy metric. A different category does not always mean the retrieved answer is irrelevant. Manually review retrieved answers before choosing the production retrieval system. Similarity scores from different retrieval methods are not directly comparable."
+}

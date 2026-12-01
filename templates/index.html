@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#d95783">
+    <meta name="description" content="HERFLOW AI is an educational menstrual health assistant designed to provide information about menstrual health and reproductive wellbeing.">
+
+    <title>HERFLOW AI | Menstrual Health Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- BRAND -->
+        <div class="brand">
+
+            <div class="brand-icon">H</div>
+
+            <div>
+                <h2>HERFLOW<span>AI</span></h2>
+                <small>Women's Health Assistant</small>
+            </div>
+
+        </div>
+
+        <!-- NEW CONVERSATION -->
+        <button type="button" class="new-chat-btn" id="newChatBtn">
+            <span>＋</span>
+            New Conversation
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="sidebar-section">
+
+            <p class="section-label">MENU</p>
+
+            <button type="button" class="nav-item active" data-view="assistant">
+                <span>◈</span>
+                AI Assistant
+            </button>
+
+            <button type="button" class="nav-item" data-view="about">
+                <span>♡</span>
+                About HERFLOW
+            </button>
+
+            <button type="button" class="nav-item" data-view="information">
+                <span>✿</span>
+                Health Information
+            </button>
+
+        </div>
+
+        <!-- CHAT HISTORY -->
+        <div class="sidebar-section history-section">
+
+            <p class="section-label">RECENT CONVERSATIONS</p>
+
+            <div id="chatHistory" aria-label="Recent conversations">
+
+                <div class="history-empty">
+                    Your conversations will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-bottom">
+
+            <div class="developer-card">
+
+                <div class="developer-avatar">M</div>
+
+                <div>
+                    <small>Developed by</small>
+                    <strong>MYCOKHAN</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                type="button"
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Open navigation menu"
+            >
+                ☰
+            </button>
+
+            <div class="topbar-title">
+
+                <span class="status-dot"></span>
+
+                <span id="topbarTitle">HERFLOW AI Assistant</span>
+
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-label">AI ASSISTANT</span>
+            </div>
+
+        </header>
+
+
+        <!-- ==================================
+             ABOUT HERFLOW PAGE
+        =================================== -->
+
+        <section class="content-page" id="aboutView" hidden>
+
+            <div class="page-container">
+
+                <div class="page-hero">
+
+                    <div class="page-hero-icon">♡</div>
+
+                    <p class="eyebrow">GET TO KNOW US</p>
+
+                    <h1>About <span>HERFLOW AI</span></h1>
+
+                    <p>
+                        Empowering women and girls with accessible,
+                        educational information about menstrual health
+                        and reproductive wellbeing.
+                    </p>
+
+                </div>
+
+
+                <div class="content-grid">
+
+                    <article class="info-card">
+
+                        <div class="info-card-icon">✿</div>
+
+                        <h2>What is HERFLOW AI?</h2>
+
+                        <p>
+                            HERFLOW AI is an educational artificial
+                            intelligence assistant designed to provide
+                            information about menstrual health.
+                        </p>
+
+                        <p>
+                            It allows users to ask questions and explore
+                            topics related to menstruation, menstrual
+                            cycles, ovulation, fertility and reproductive
+                            wellbeing.
+                        </p>
+
+                    </article>
+
+
+                    <article class="info-card">
+
+                        <div class="info-card-icon">◎</div>
+
+                        <h2>Our Purpose</h2>
+
+                        <p>
+                            The purpose of HERFLOW AI is to make basic
+                            menstrual health education more accessible
+                            through an interactive digital platform.
+                        </p>
+
+                        <p>
+                            The system aims to encourage awareness,
+                            understanding and informed conversations
+                            about menstrual health.
+                        </p>
+
+                    </article>
+
+
+                    <article class="info-card">
+
+                        <div class="info-card-icon">✧</div>
+
+                        <h2>What Can HERFLOW AI Do?</h2>
+
+                        <ul class="feature-list">
+
+                            <li>Answer educational menstrual health questions.</li>
+
+                            <li>Explain the menstrual cycle and its phases.</li>
+
+                            <li>Provide information about ovulation and fertility.</li>
+
+                            <li>Explain menstrual hygiene practices.</li>
+
+                            <li>Discuss common menstrual symptoms and conditions.</li>
+
+                            <li>Help users explore menstrual health topics.</li>
+
+                        </ul>
+
+                    </article>
+
+
+                    <article class="info-card">
+
+                        <div class="info-card-icon">ⓘ</div>
+
+                        <h2>Important Medical Disclaimer</h2>
+
+                        <p>
+                            HERFLOW AI is an educational information
+                            system. It is not a medical professional
+                            and does not provide medical diagnosis
+                            or replace professional healthcare advice.
+                        </p>
+
+                        <p>
+                            Users experiencing severe pain, unusual
+                            bleeding or other concerning symptoms
+                            should consult a qualified healthcare
+                            professional.
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- DEVELOPER PROFILE -->
+                <section class="developer-profile">
+
+                    <div class="developer-profile-avatar">M</div>
+
+                    <div class="developer-profile-content">
+
+                        <p class="eyebrow">THE PERSON BEHIND THE PROJECT</p>
+
+                        <h2>MYCOKHAN</h2>
+
+                        <h3>Creator & Developer of HERFLOW AI</h3>
+
+                        <p>
+                            Responsible for the design and development
+                            of the HERFLOW AI platform, bringing together
+                            web technologies and artificial intelligence
+                            to support menstrual health education.
+                        </p>
+
+                        <span class="developer-tag">Software Development</span>
+
+                    </div>
+
+                </section>
+
+
+                <div class="page-bottom-note">
+                    HERFLOW AI — Understand your body. Embrace your flow.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             HEALTH INFORMATION PAGE
+        =================================== -->
+
+        <section class="content-page" id="informationView" hidden>
+
+            <div class="page-container">
+
+                <div class="page-hero">
+
+                    <div class="page-hero-icon">✿</div>
+
+                    <p class="eyebrow">LEARN ABOUT YOUR BODY</p>
+
+                    <h1>Health <span>Information</span></h1>
+
+                    <p>
+                        Explore educational information about menstrual
+                        health, reproductive wellbeing and common
+                        menstrual health topics.
+                    </p>
+
+                </div>
+
+
+                <div class="health-topic-grid">
+
+
+                    <!-- TOPIC 1 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">◷</div>
+
+                        <h2>Menstrual Cycle</h2>
+
+                        <p>
+                            Learn what the menstrual cycle is, how it
+                            works and how the body changes throughout
+                            the cycle.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What is the menstrual cycle and how does it work?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 2 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">♡</div>
+
+                        <h2>Menstruation</h2>
+
+                        <p>
+                            Understand periods, menstrual bleeding,
+                            common experiences and what happens during
+                            menstruation.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What is menstruation and why does it happen?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 3 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">✿</div>
+
+                        <h2>Ovulation</h2>
+
+                        <p>
+                            Discover what ovulation means, when it
+                            usually occurs and its role in the
+                            menstrual cycle.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What is ovulation and when does it happen?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 4 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">❀</div>
+
+                        <h2>Fertility</h2>
+
+                        <p>
+                            Explore basic fertility concepts, the
+                            fertile window and the relationship
+                            between ovulation and pregnancy.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What is the fertile window and how is it related to ovulation?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 5 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">✧</div>
+
+                        <h2>Menstrual Hygiene</h2>
+
+                        <p>
+                            Learn about menstrual hygiene, period
+                            products and healthy practices during
+                            menstruation.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="How can I maintain good menstrual hygiene?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 6 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">♡</div>
+
+                        <h2>PMS & Symptoms</h2>
+
+                        <p>
+                            Understand premenstrual syndrome and
+                            common physical and emotional changes
+                            before a period.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What is PMS and what are its common symptoms?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 7 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">◎</div>
+
+                        <h2>Menstrual Disorders</h2>
+
+                        <p>
+                            Explore educational information about
+                            common menstrual problems and conditions
+                            that may affect menstrual health.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What are common menstrual disorders and their symptoms?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                    <!-- TOPIC 8 -->
+                    <article class="health-card">
+
+                        <div class="health-card-icon">ⓘ</div>
+
+                        <h2>When to Seek Medical Help</h2>
+
+                        <p>
+                            Learn about symptoms that may require
+                            assessment by a qualified healthcare
+                            professional.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="ask-topic-btn"
+                            data-question="What menstrual health symptoms mean that I should seek medical help?"
+                        >
+                            Ask HERFLOW AI <span>→</span>
+                        </button>
+
+                    </article>
+
+
+                </div>
+
+
+                <!-- HEALTH DISCLAIMER -->
+                <div class="health-disclaimer">
+
+                    <div class="disclaimer-icon">ⓘ</div>
+
+                    <div>
+
+                        <h3>Health Information Notice</h3>
+
+                        <p>
+                            The information provided on this page is
+                            intended for general educational purposes.
+                            It should not be used as a substitute for
+                            professional medical advice, diagnosis
+                            or treatment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXTERNAL SOURCES -->
+                <section class="health-sources">
+
+                    <h2>Further Reading</h2>
+
+                    <p>
+                        Explore additional menstrual health information
+                        from established health organizations.
+                    </p>
+
+                    <div class="source-links">
+
+                        <a
+                            href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            World Health Organization (WHO) ↗
+                        </a>
+
+                        <a
+                            href="https://www.nhs.uk/conditions/periods/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            National Health Service (NHS) ↗
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <div class="page-bottom-note">
+                    Knowledge about menstrual health supports informed wellbeing.
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================
+             AI CHAT AREA
+        =================================== -->
+
+        <section
+            class="chat-area"
+            id="chatArea"
+            aria-label="Chat conversation"
+        >
+
+            <!-- WELCOME SCREEN -->
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✿</div>
+
+                <p class="eyebrow">
+                    YOUR MENSTRUAL HEALTH COMPANION
+                </p>
+
+                <h1>
+                    Understand your body.<br>
+                    <span>Embrace your flow.</span>
+                </h1>
+
+                <p class="welcome-description">
+
+                    Welcome to HERFLOW AI. Ask questions and explore
+                    educational information about menstrual health,
+                    your cycle and reproductive wellbeing.
+
+                </p>
+
+
+                <!-- SUGGESTIONS -->
+                <div class="suggestion-title">
+
+                    <span>✧</span>
+                    START A CONVERSATION
+
+                </div>
+
+
+                <div class="suggestion-grid">
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-question="What is a menstrual cycle?"
+                    >
+
+                        <span class="suggestion-icon">◷</span>
+
+                        <span>
+                            <strong>Menstrual Cycle</strong>
+                            <small>Understand your monthly cycle</small>
+                        </span>
+
+                        <b>→</b>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-question="What is ovulation?"
+                    >
+
+                        <span class="suggestion-icon">✿</span>
+
+                        <span>
+                            <strong>Ovulation</strong>
+                            <small>Learn about ovulation</small>
+                        </span>
+
+                        <b>→</b>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-question="What are common PMS symptoms?"
+                    >
+
+                        <span class="suggestion-icon">♡</span>
+
+                        <span>
+                            <strong>PMS & Symptoms</strong>
+                            <small>Explore common symptoms</small>
+                        </span>
+
+                        <b>→</b>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-question="How can I maintain menstrual hygiene?"
+                    >
+
+                        <span class="suggestion-icon">❀</span>
+
+                        <span>
+                            <strong>Menstrual Hygiene</strong>
+                            <small>Learn healthy hygiene habits</small>
+                        </span>
+
+                        <b>→</b>
+
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div
+                class="messages-container"
+                id="messagesContainer"
+                aria-live="polite"
+                aria-label="Messages"
+            ></div>
+
+        </section>
+
+
+        <!-- INPUT AREA -->
+        <footer class="chat-footer">
+
+
+            <!-- MEDICAL DISCLAIMER -->
+            <div class="disclaimer">
+
+                <span>ⓘ</span>
+
+                HERFLOW AI provides educational information and does not
+                replace professional medical advice.
+
+            </div>
+
+
+            <!-- CHAT FORM -->
+            <form
+                class="chat-input-wrapper"
+                id="chatForm"
+            >
+
+                <textarea
+                    id="messageInput"
+                    name="message"
+                    placeholder="Ask HERFLOW AI anything about menstrual health..."
+                    rows="1"
+                    maxlength="500"
+                    required
+                    aria-label="Type your question"
+                ></textarea>
+
+
+                <button
+                    type="submit"
+                    id="sendBtn"
+                    aria-label="Send message"
+                >
+                    ↑
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER CREDIT -->
+            <div class="footer-credit">
+
+                Designed with <span>♥</span> by
+                <strong>MYCOKHAN</strong>
+
+                <br>
+
+                © 2026 HERFLOW AI. All rights reserved.
+
+            </div>
+
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

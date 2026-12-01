@@ -1,0 +1,21 @@
+﻿question,actual_category,predicted_category,confidence_percent
+Is it normal to have a period every month?,menstruation,menstrual_symptoms,53.29
+Does a positive ovulation test mean I am pregnant?,ovulation,fertility,81.32
+What is menstrual flow?,menstruation,menstrual_health,36.97
+Why should I record the first day of my period?,menstruation,menstrual_cycle,61.42
+Is severe depression before my period something I should discuss with a clinician?,pms,menstrual_hygiene,27.34
+Does the menstrual cycle include the days of bleeding?,menstrual_cycle,cycle_phases,83.88
+Should I seek help if my periods are irregular and I want to become pregnant?,fertility,menstrual_hygiene,45.51
+Can someone have a period without ovulating?,ovulation,menstruation,63.86
+When is pelvic pain an emergency?,menstrual_disorders,ovulation,82.44
+Should bleeding after sex be checked by a doctor?,menstrual_disorders,menstrual_cycle,51.57
+Should I seek help if period pain makes me miss school?,menstrual_health,menstrual_symptoms,57.36
+When should heavy bleeding with dizziness be urgent?,menstrual_symptoms,menstrual_disorders,69.47
+Why do people have periods?,menstruation,menstrual_symptoms,50.18
+Can hormonal birth control change my period dates?,menstrual_cycle,menstruation,52.5
+Does everyone experience the same period symptoms?,menstruation,pms,25.58
+Does ovulation guarantee pregnancy?,fertility,ovulation,85.07
+Why do I have mood changes before my period?,menstrual_symptoms,pms,62.98
+What hormone changes happen around ovulation?,cycle_phases,ovulation,91.73
+What is the difference between a period and a menstrual cycle?,menstrual_cycle,menstrual_disorders,51.56
+Can ovulation occur without a 28-day cycle?,ovulation,menstrual_cycle,42.84
