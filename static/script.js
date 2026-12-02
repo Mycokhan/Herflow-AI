@@ -19,6 +19,12 @@ const chatFooter = document.querySelector(".chat-footer");
 const aboutView = document.getElementById("aboutView");
 const informationView = document.getElementById("informationView");
 
+const embeddedConfig = window.HERFLOW_AI_EMBED || null;
+const embeddedMode = Boolean(
+    embeddedConfig &&
+    typeof embeddedConfig.parentOrigin === "string"
+);
+let tokenRequestNumber = 0;
 
 const STORAGE_KEY = "herflow_conversations";
 const MIN_TYPING_TIME = 1500;
@@ -26,6 +32,75 @@ const MIN_TYPING_TIME = 1500;
 let conversations = loadConversations();
 let currentConversationId = null;
 let isSending = false;
+
+function requestEmbeddedToken() {
+    return new Promise((resolve, reject) => {
+        const requestId = `${Date.now()}-${++tokenRequestNumber}`;
+        const timeout = window.setTimeout(() => {
+            window.removeEventListener("message", handleTokenResponse);
+            reject(new Error("HERFLOW_AUTH_REQUIRED"));
+        }, 5000);
+
+        function handleTokenResponse(event) {
+            const data = event.data;
+            if (
+                event.origin !== embeddedConfig.parentOrigin ||
+                event.source !== window.parent ||
+                !data ||
+                data.type !== "HERFLOW_AI_TOKEN_RESPONSE" ||
+                data.requestId !== requestId
+            ) {
+                return;
+            }
+
+            window.clearTimeout(timeout);
+            window.removeEventListener("message", handleTokenResponse);
+            if (typeof data.token === "string" && data.token.length > 0) {
+                resolve(data.token);
+            } else if (data.error === "unavailable") {
+                reject(new Error("HERFLOW_AI_UNAVAILABLE"));
+            } else {
+                reject(new Error("HERFLOW_AUTH_REQUIRED"));
+            }
+        }
+
+        window.addEventListener("message", handleTokenResponse);
+        window.parent.postMessage(
+            {
+                type: "HERFLOW_AI_TOKEN_REQUEST",
+                requestId
+            },
+            embeddedConfig.parentOrigin
+        );
+    });
+}
+
+window.addEventListener("message", function(event) {
+    const data = event.data;
+    if (
+        !embeddedMode ||
+        event.origin !== embeddedConfig.parentOrigin ||
+        event.source !== window.parent ||
+        !data ||
+        data.type !== "HERFLOW_AI_SUGGESTED_QUESTION" ||
+        typeof data.question !== "string"
+    ) {
+        return;
+    }
+
+    const question = data.question.trim();
+    if (!question || question.length > 500) return;
+
+    messageInput.value = question;
+    sendMessage(question);
+});
+
+if (embeddedMode) {
+    window.parent.postMessage(
+        { type: "HERFLOW_AI_EMBED_READY" },
+        embeddedConfig.parentOrigin
+    );
+}
 
 
 // ========================================
@@ -109,6 +184,10 @@ navItems.forEach(item => {
 // LOAD SAVED CONVERSATIONS
 function loadConversations() {
 
+    if (embeddedMode) {
+        return [];
+    }
+
     try {
 
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -128,6 +207,10 @@ function loadConversations() {
 
 // SAVE CONVERSATIONS
 function saveConversations() {
+
+    if (embeddedMode) {
+        return;
+    }
 
     try {
 
@@ -980,15 +1063,18 @@ async function sendMessage(question) {
 
     try {
 
+        const headers = {
+            "Content-Type": "application/json"
+        };
+        if (embeddedMode) {
+            headers.Authorization = `Bearer ${await requestEmbeddedToken()}`;
+        }
+
         const response = await fetch("/chat", {
 
             method: "POST",
 
-            headers: {
-
-                "Content-Type": "application/json"
-
-            },
+            headers,
 
             body: JSON.stringify({
 
@@ -1050,10 +1136,17 @@ async function sendMessage(question) {
 
         console.error("HERFLOW AI Error:", error);
 
-        const errorMessage =
-            error.message === "Failed to fetch"
-                ? "Unable to connect to HERFLOW AI. Please check your connection and try again."
-                : "Sorry, something went wrong while processing your question. Please try again.";
+        const errorMessage = embeddedMode
+            ? (
+                error.message === "HERFLOW_AUTH_REQUIRED"
+                    ? "Tafadhali ingia tena kwenye HERFLOW ili kuendelea."
+                    : "HERFLOW AI haipatikani kwa sasa. Tafadhali jaribu tena baadaye."
+            )
+            : (
+                error.message === "Failed to fetch"
+                    ? "Unable to connect to HERFLOW AI. Please check your connection and try again."
+                    : "Sorry, something went wrong while processing your question. Please try again."
+            );
 
         saveMessage(
             "assistant",

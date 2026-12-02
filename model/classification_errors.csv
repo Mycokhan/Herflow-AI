@@ -1,21 +1,24 @@
 ﻿question,actual_category,predicted_category,confidence_percent
-Is it normal to have a period every month?,menstruation,menstrual_symptoms,53.29
-Does a positive ovulation test mean I am pregnant?,ovulation,fertility,81.32
-What is menstrual flow?,menstruation,menstrual_health,36.97
-Why should I record the first day of my period?,menstruation,menstrual_cycle,61.42
-Is severe depression before my period something I should discuss with a clinician?,pms,menstrual_hygiene,27.34
-Does the menstrual cycle include the days of bleeding?,menstrual_cycle,cycle_phases,83.88
-Should I seek help if my periods are irregular and I want to become pregnant?,fertility,menstrual_hygiene,45.51
-Can someone have a period without ovulating?,ovulation,menstruation,63.86
-When is pelvic pain an emergency?,menstrual_disorders,ovulation,82.44
-Should bleeding after sex be checked by a doctor?,menstrual_disorders,menstrual_cycle,51.57
-Should I seek help if period pain makes me miss school?,menstrual_health,menstrual_symptoms,57.36
-When should heavy bleeding with dizziness be urgent?,menstrual_symptoms,menstrual_disorders,69.47
-Why do people have periods?,menstruation,menstrual_symptoms,50.18
-Can hormonal birth control change my period dates?,menstrual_cycle,menstruation,52.5
-Does everyone experience the same period symptoms?,menstruation,pms,25.58
-Does ovulation guarantee pregnancy?,fertility,ovulation,85.07
-Why do I have mood changes before my period?,menstrual_symptoms,pms,62.98
-What hormone changes happen around ovulation?,cycle_phases,ovulation,91.73
-What is the difference between a period and a menstrual cycle?,menstrual_cycle,menstrual_disorders,51.56
-Can ovulation occur without a 28-day cycle?,ovulation,menstrual_cycle,42.84
+Can periods happen without cramps?,menstruation,ovulation,50.96
+Can menstrual symptoms change from month to month?,menstrual_symptoms,menstruation,76.63
+Nimekosa hedhi mara kadhaa; ni lini nitafute ushauri?,menstrual_disorders,menstrual_health,31.01
+Can pregnancy happen before ovulation?,fertility,ovulation,78.44
+Is it normal to have headaches during PMS?,menstrual_symptoms,pms,97.47
+Kwa nini nahisi uchovu wakati wa hedhi?,menstrual_symptoms,menstruation,49.55
+Ni wakati gani maumivu ya hedhi yanahitaji daktari?,menstrual_symptoms,menstrual_hygiene,23.13
+"Je, ni lazima nitumie sabuni maalum kusafisha uke?",menstrual_hygiene,menstrual_cycle,27.05
+Is the menstrual cycle controlled by one hormone?,cycle_phases,menstrual_cycle,51.76
+When should heavy bleeding with dizziness be urgent?,menstrual_symptoms,menstrual_disorders,65.31
+What should I tell a clinician about very heavy periods?,menstrual_health,menstrual_disorders,59.36
+Could a thyroid condition affect my periods?,menstrual_cycle,menstrual_disorders,67.37
+Can periods make me feel nauseated?,menstrual_symptoms,menstrual_disorders,37.92
+Can periods become irregular before menopause?,menstrual_cycle,menstrual_disorders,48.45
+Can medicines change menstrual bleeding patterns?,menstrual_health,menstrual_disorders,74.0
+What menstrual products are available?,menstrual_hygiene,menstrual_disorders,33.59
+"Je, ovulation hutokea siku ya 14 kwa kila mtu?",cycle_phases,ovulation,84.74
+Can menstruation cause headaches?,menstruation,menstrual_symptoms,24.07
+Why do periods sometimes become irregular in the first years?,menstruation,menstrual_cycle,41.58
+Can someone menstruate without having a regular cycle?,menstruation,menstrual_cycle,63.33
+Kurekodi tarehe za hedhi kunasaidiaje?,menstrual_cycle,menstrual_health,22.56
+Can ovulation happen when periods are sometimes missed?,ovulation,fertility,60.86
+Why do people have periods?,menstruation,menstrual_disorders,39.83

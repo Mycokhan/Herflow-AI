@@ -47,10 +47,12 @@ retrieved from a curated CSV question-and-answer dataset.
 
 -   Interactive chat interface.
 -   Neural Network prediction of the question's topic.
--   TF-IDF retrieval of the closest dataset question.
+-   English and Kiswahili question handling, including mixed-language
+    queries.
+-   Hybrid TF-IDF and semantic retrieval of curated answers.
 -   Display of the retrieved answer and its recorded source.
--   Similarity threshold for handling questions the system cannot
-    confidently match.
+-   Relevance thresholds and an Unknown fallback for unsupported
+    questions.
 -   Browser-based chat history using local storage.
 -   Responsive frontend built with HTML, CSS, and JavaScript.
 
@@ -72,7 +74,7 @@ retrieved from a curated CSV question-and-answer dataset.
   Scikit-learn                        TF-IDF, cosine similarity, data
                                       splitting and evaluation
 
-  Sentence Transformers               Experimental semantic-retrieval
+  Sentence Transformers               English semantic retrieval and
                                       evaluation
 
   HTML, CSS, JavaScript               User interface
@@ -80,23 +82,26 @@ retrieved from a curated CSV question-and-answer dataset.
   CSV                                 Dataset storage
   -----------------------------------------------------------------------
 
-**Implementation note:** The current `app.py` uses TF-IDF to select live
-answers. The training script also evaluates Sentence Transformers and
-saves semantic embeddings, but those embeddings are not used by the
-current Flask chat route unless `app.py` is separately updated and
-tested.
+**Implementation note:** The live Flask app uses language-aware hybrid
+retrieval: TF-IDF for Kiswahili and mixed-language questions, and Sentence
+Transformers for English questions. Narrow, explicit topic hints can
+constrain candidates for questions about PMS, late or irregular periods,
+pregnancy tests, safe days, heavy bleeding, and tracking records. The
+Neural Network remains the topic classifier; the model architecture has
+not been replaced.
 
 ## Project Structure
 
 ``` text
 Herflow_AI/
 ├── app.py
-├── train.py                 # Or train_model.py, depending on the actual filename
+├── auth_bridge.py
+├── train.py
 ├── requirements.txt
 ├── README.md
 ├── dataset/
 │   ├── herflow_master_dataset.csv
-│   └── archive/
+│   └── herflow_kiswahili_expansion.csv
 ├── model/
 │   ├── herflow_best.keras
 │   ├── vectorizer.pkl
@@ -111,18 +116,24 @@ Herflow_AI/
 │   ├── retrieval_comparison.csv
 │   ├── retrieval_test_comparison.csv
 │   └── training_summary.json
+├── static/
+│   ├── script.js
+│   └── style.css
 ├── templates/
 │   └── index.html
-├── static/
-│   ├── style.css
-│   └── script.js
+├── test_auth_bridge.py
+├── tests/
+│   ├── bilingual_evaluation_cases.json
+│   └── evaluate_bilingual.py
+├── tools/
+│   └── merge_bilingual_dataset.py
 └── venv/
 ```
 
-Some report files are generated during training. The exact training
-script filename should match the file present in the project folder. The
-local `venv/` directory should generally not be shared or committed to
-version control.
+Training reports are generated locally. Model and dataset backups are
+kept locally and excluded from version control; the Git history retains
+the prior dataset version. The local `venv/` directory should not be
+committed.
 
 ## How It Works
 
@@ -137,23 +148,22 @@ When a user submits a question:
 4.  The saved text vectorizer converts the question into token
     sequences.
 5.  The Neural Network predicts a topic category and confidence score.
-6.  The TF-IDF vectorizer transforms the question.
-7.  Cosine similarity compares it with the questions in
-    `model/retrieval_data.csv`.
-8.  The application selects the question with the highest similarity.
-9.  If the best similarity is below `SIMILARITY_THRESHOLD` (currently
-    `0.50`), HERFLOW returns a message that it is not confident the
-    question is about menstrual health.
-10. Otherwise, Flask returns the matched dataset answer, category,
-    source, similarity, and matched question.
-11. JavaScript displays the response in the chat interface.
+6.  The app detects the input language and selects TF-IDF for
+    Kiswahili/mixed input or Sentence Transformers for English input.
+7.  Explicit topic hints may narrow candidates to a directly relevant
+    category; the neural category prediction is only a small ranking
+    preference, not a medical assessment.
+8.  The selected answer must meet its retrieval threshold. Otherwise,
+    HERFLOW returns an Unknown fallback in the detected language.
+9.  Flask returns the answer, source, answer language, retrieval method,
+    similarity and matched question.
+10. JavaScript displays the response in the chat interface.
 
 ### Classifier and retrieval are different
 
-The Neural Network predicts a category. TF-IDF independently finds the
-closest dataset question and selects the answer. In the current
-implementation, the Neural Network prediction does not choose the
-answer; it is returned as additional information.
+The Neural Network predicts a category. Retrieval uses a separate
+language-aware index; the predicted category can influence ranking but
+does not override language filtering or the retrieval thresholds.
 
 ## AI Architecture
 
@@ -169,20 +179,23 @@ The training pipeline uses these main components:
 -   `Dense` with `softmax`: outputs probabilities for the available
     categories.
 
-### TF-IDF retrieval
+### Bilingual retrieval
 
-The retrieval vectorizer combines word-level features (unigrams and
-bigrams) with character-level features. Cosine similarity ranks the
-dataset questions against the user's question. The answer associated
-with the highest-scoring question is returned when it meets the
-threshold.
+The trained TF-IDF vectorizer combines word-level features (unigrams and
+bigrams) with character-level features. It serves Kiswahili and mixed
+questions, where the semantic model has weaker Kiswahili coverage.
+Ordinary TF-IDF matches use a `0.35` threshold. When an explicit topic
+hint has filtered the candidate set, the current calibrated threshold is
+`0.25`. The semantic path uses the existing `0.45` threshold. These
+scores are retrieval measures, not confidence estimates or medical
+accuracy scores.
 
-### Semantic retrieval experiment
+### Semantic retrieval
 
-The training script evaluates `sentence-transformers/all-MiniLM-L6-v2`
-as an alternative retrieval approach. Its results should be manually
-reviewed before choosing it for live use. Category mismatch counts alone
-do not establish whether an answer is relevant or medically correct.
+`sentence-transformers/all-MiniLM-L6-v2` serves English questions and is
+also evaluated during training. Every language route retains the
+Unknown fallback. Topic filtering is intentionally limited to explicit
+keywords and should be expanded only after evaluation.
 
 ## Dataset
 
@@ -200,6 +213,7 @@ Required columns:
   `answer`     Educational answer
   `category`   Topic label
   `source`     Recorded reference for the answer
+  `language`   Answer language: `en` or `sw`
 
 The ten categories are:
 
@@ -214,10 +228,35 @@ The ten categories are:
 9.  `menstrual_disorders`
 10. `menstrual_health`
 
-Dataset quality matters. Questions should be varied, answers should
-directly address the questions, and references should be checked. A
-source name in the CSV does not by itself prove that the answer is
-accurate.
+### Current dataset inventory
+
+The master contains **507 records**: 407 preserved English records and
+100 Kiswahili records (10 new examples in each of the ten categories).
+The original records' question, answer, category and source fields were
+preserved; their language is labeled `en`. The Kiswahili expansion is
+stored in `dataset/herflow_kiswahili_expansion.csv`; its repeatable,
+duplicate-safe merge is implemented in
+`tools/merge_bilingual_dataset.py`. The original dataset backup is kept
+locally and is not included in the repository; the prior version remains
+available in Git history.
+
+| Category | Records |
+|---|---:|
+| `menstruation` | 49 |
+| `menstrual_cycle` | 54 |
+| `cycle_phases` | 47 |
+| `ovulation` | 53 |
+| `fertility` | 49 |
+| `menstrual_symptoms` | 53 |
+| `pms` | 51 |
+| `menstrual_hygiene` | 51 |
+| `menstrual_disorders` | 49 |
+| `menstrual_health` | 51 |
+
+New examples cite verified public health references from WHO, NHS, and
+the U.S. Office on Women's Health. Existing English source fields were
+not rewritten. References support educational content but do not replace
+clinical review.
 
 ## Installation
 
@@ -254,13 +293,6 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-If the training script uses Sentence Transformers and it is not already
-listed in `requirements.txt`:
-
-``` bash
-pip install sentence-transformers
-```
-
 Before running the application, confirm that these files exist in
 `model/`:
 
@@ -269,6 +301,8 @@ Before running the application, confirm that these files exist in
 -   `label_encoder.pkl`
 -   `retrieval_vectorizer.pkl`
 -   `retrieval_data.csv`
+-   `semantic_embeddings.npy`
+-   `semantic_config.json`
 
 ## Run the Application
 
@@ -286,39 +320,85 @@ http://127.0.0.1:5000
 
 Open this address in a browser on the same computer.
 
-For access from another device on the same Wi-Fi network, the Flask host
-can be changed to `0.0.0.0`. Then use the computer's current local IP
-address on the other device. For example:
+The server binds to `127.0.0.1` by default. Keep this setting when using
+the authenticated HERFLOW integration. For standalone LAN testing only,
+set `HERFLOW_AI_HOST=0.0.0.0` and use the computer's current local IP
+address on the other device. Flask's development server should not be
+exposed directly to the public internet.
 
-``` text
-http://192.168.1.104:5000
+## Integrate with the main HERFLOW application
+
+The main PHP application embeds the existing interface at `/embed`; the
+standalone `/` page and its AI behavior remain available. The integration
+uses a short-lived HMAC-signed ticket from the authenticated PHP session.
+The Flask page requests a fresh ticket from the parent for each embedded
+chat request. PHP session cookies and menstrual-cycle records are not sent
+to Flask. Embedded conversation history is not persisted in browser
+storage.
+
+Set these environment variables before starting the Flask service:
+
+```powershell
+$env:HERFLOW_AI_HOST = "127.0.0.1"
+$env:HERFLOW_MAIN_ORIGIN = "http://localhost:8000"
+$env:HERFLOW_AI_BRIDGE_SECRET = "<same randomly generated secret as the PHP app>"
+python app.py
 ```
 
-That IP is an example only. Flask's development server should not be
-exposed directly to the public internet.
+Configure `HERFLOW_AI_BRIDGE_SECRET` to the same securely generated value
+in the PHP server environment. It must contain at least 32 characters and
+must not be committed to source control. `HERFLOW_MAIN_ORIGIN` must exactly
+match the origin used in the browser, including scheme and port; for
+example, `http://127.0.0.1:8000` is distinct from
+`http://localhost:8000`.
+
+The embedded response permits framing only from the configured main
+origin. The standalone page sends `X-Frame-Options: DENY` and a restrictive
+`frame-ancestors` policy. A small `/health` endpoint supports the PHP
+page's bounded availability check. The local development server binds to
+loopback by default; changing it to `0.0.0.0` exposes the service to other
+network interfaces and should be done only for controlled LAN testing.
+
+Run the dependency-free bridge tests with:
+
+```powershell
+python -m unittest test_auth_bridge -v
+```
 
 ## Train the AI
 
-Run the training script that actually exists in the project folder. For
-example:
+From the project root and with the virtual environment active:
 
 ``` bash
 python train.py
 ```
 
-Or:
+The repeatable dataset merge and validation commands are:
 
-``` bash
-python train_model.py
+```powershell
+python tools/merge_bilingual_dataset.py --check
+python tools/merge_bilingual_dataset.py
 ```
 
-The training pipeline validates the CSV, creates
-training/validation/test splits, trains the Neural Network, evaluates
-retrieval approaches, and saves model artifacts and reports in `model/`.
+After a meaningful dataset change, back up `model/`, run the merge
+validation, then run `python train.py`. Training preserves the existing
+Neural Network architecture, evaluates TF-IDF and semantic retrieval,
+rebuilds the retrieval indexes, and saves model artifacts and reports in
+`model/`.
 
-Training does not need to be repeated many times on an unchanged
-dataset. Retrain when the dataset has been meaningfully expanded or
-corrected. Before replacing production model files:
+Run the fixed bilingual evaluation after training or retrieval changes:
+
+```powershell
+python tests/evaluate_bilingual.py
+```
+
+The evaluation runner checks for exact normalized overlap between the
+120 held-out questions and the training questions. It also checks the
+four HERFLOW dashboard starter prompts and six unsupported questions.
+Pass `--output <path-outside-the-project>` if you need the full case-level
+JSON report.
+
+Before replacing production model files:
 
 1.  Back up the current `model/` folder.
 2.  Review the training summary and error reports.
@@ -326,6 +406,7 @@ corrected. Before replacing production model files:
 4.  Manually check whether retrieved answers address the questions.
 5.  Verify the health references and answer wording.
 6.  Test how the system handles unrelated or unclear questions.
+7.  Restart the Flask service so it loads the rebuilt artifacts.
 
 ## Chat API
 
@@ -350,7 +431,9 @@ Example response shape (values are illustrative):
   "confidence": 0.91,
   "similarity": 0.78,
   "source": "Recorded dataset source",
-  "matched_question": "What is ovulation?"
+  "matched_question": "What is ovulation?",
+  "answer_language": "en",
+  "retrieval_method": "semantic"
 }
 ```
 
@@ -361,23 +444,36 @@ message.
 
 ## Evaluation and Limitations
 
-The project evaluates several different aspects:
+The fixed, held-out evaluation has 50 Kiswahili, 50 English and 20
+mixed-language questions. On the same 120 questions:
 
--   **Neural Network test accuracy:** how often the classifier predicts
-    the expected category on the held-out test set.
--   **Retrieval category accuracy:** how often the retrieved question
-    has the same category as the test question.
--   **Average similarity:** the retrieval similarity score; it is not a
-    medical confidence score.
--   **Manual relevance review:** whether the selected answer actually
-    answers the question.
--   **Source review:** whether the reference supports the answer.
+| Metric | Before expansion | Expanded bilingual system |
+|---|---:|---:|
+| Neural category accuracy | 56.7% | 70.8% |
+| Retrieved-category match (relevance proxy) | 42.5% | 90.8% |
+| Expected response-language match | 41.7% | 100% |
+| Input-language detection | 91.7% | 100% |
+| Source present | 60.8% | 100% |
+| Source URL present | 25.0% | 80.8% |
+| Non-fallback response rate on supported questions | 60.8% | 100% |
 
-A category mismatch does not always mean the answer is irrelevant. A
-category match does not guarantee the answer is correct. Similarity
-scores do not prove medical accuracy. The dataset is relatively small,
-and the system may struggle with unfamiliar wording, overlapping topics,
-or questions not represented in its examples.
+The expanded build returned Kiswahili answers with source metadata for
+all four dashboard starter prompts. It returned Unknown for all six
+unsupported test questions (the baseline returned Unknown for 3/3
+unsupported questions; the unsupported sample sizes differ). These are
+local evaluation results, not medical validation.
+
+The training script's separate held-out split reported 70.13% Neural
+Network accuracy, 46.75% TF-IDF category accuracy, and 62.34% semantic
+category accuracy. These figures are not directly comparable with the
+fixed bilingual evaluation because the splits and measurements differ.
+
+**Important limitations:** retrieved-category match is only a proxy;
+category mismatch does not always mean an answer is irrelevant, and a
+match does not prove correctness. Manual review found some answers that
+are related but do not fully answer the exact question, particularly
+where categories overlap. Similarity scores are not confidence scores.
+The dataset is still relatively small and requires medical review.
 
 ## Responsible Use
 
@@ -398,9 +494,10 @@ or questions not represented in its examples.
     leakage between training and test sets.
 -   Evaluate retrieval with human relevance review, not category
     accuracy alone.
--   Integrate semantic retrieval into the live application only after
-    testing it.
--   Improve uncertainty handling and automated tests.
+-   Continue human review of retrieved answers and citations, especially
+    for overlapping or uncommon questions.
+-   Expand semantic evaluation and bilingual paraphrase coverage without
+    leaking held-out questions into training.
 -   Package the system as a Windows desktop application.
 -   Explore an Android version after stabilizing the core system.
 

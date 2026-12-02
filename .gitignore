@@ -14,6 +14,11 @@ __pycache__/
 # Logs
 *.log
 
+# Local backups and temporary files
+dataset/backups/
+model/backups/
+*.tmp
+
 # IDE
 .vscode/
 .idea/

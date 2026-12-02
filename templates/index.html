@@ -771,6 +771,14 @@
 
 
 <!-- JAVASCRIPT -->
+{% if embedded %}
+<script>
+window.HERFLOW_AI_EMBED = {{ {
+    "token": embed_token,
+    "parentOrigin": parent_origin
+}|tojson }};
+</script>
+{% endif %}
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>

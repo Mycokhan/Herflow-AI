@@ -4,13 +4,12 @@
 #
 # This script:
 # 1. Trains the existing Neural Network classifier.
-# 2. Evaluates the existing TF-IDF retrieval system.
-# 3. Evaluates a new Sentence Transformers semantic retrieval system.
-# 4. Compares both retrieval systems on the SAME held-out test set.
-# 5. Saves the models, retrieval database, embeddings and reports.
+# 2. Evaluates TF-IDF and Sentence Transformers retrieval.
+# 3. Compares both approaches on the same held-out test set.
+# 4. Rebuilds the bilingual retrieval artifacts used by app.py.
 #
 # Run from the HERFLOW_AI project folder:
-#     python train_model.py
+#     python train.py
 #
 # Required package:
 #     pip install sentence-transformers
@@ -144,6 +143,18 @@ for column in required_columns:
 if (df[required_columns] == "").any().any():
     raise ValueError(
         "Dataset contains empty values in required columns."
+    )
+
+if "language" not in df.columns:
+    df["language"] = "en"
+
+df["language"] = df["language"].fillna("en").astype(str).str.strip().str.lower()
+df.loc[df["language"] == "", "language"] = "en"
+unsupported_languages = sorted(set(df["language"]) - {"en", "sw"})
+if unsupported_languages:
+    raise ValueError(
+        "Dataset contains unsupported language values: "
+        + ", ".join(unsupported_languages)
     )
 
 df["cleaned_question"] = df["question"].apply(clean_text)
@@ -697,6 +708,7 @@ retrieval_data = df[
         "answer",
         "category",
         "source",
+        "language",
         "cleaned_question"
     ]
 ].copy()
@@ -714,6 +726,10 @@ retrieval_data.to_csv(
 
 summary = {
     "dataset_rows": int(len(df)),
+    "language_counts": {
+        language: int(count)
+        for language, count in df["language"].value_counts().items()
+    },
     "training_samples": int(len(train_data)),
     "validation_samples": int(len(val_data)),
     "testing_samples": int(len(test_data)),
@@ -773,10 +789,9 @@ print("- model/retrieval_comparison.csv")
 print("- model/retrieval_test_comparison.csv")
 print("- model/training_summary.json")
 
-print("\nIMPORTANT:")
 print(
-    "Do not change app.py to use Semantic Search until "
-    "the evaluation reports have been reviewed."
+    "\nReview the training and bilingual evaluation reports "
+    "before deploying updated model artifacts."
 )
 
 print("\nHERFLOW AI TRAINING COMPLETED!")
